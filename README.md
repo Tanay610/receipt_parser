@@ -68,16 +68,6 @@ The line item definition. The spec says "line items - name + amount" but doesn't
 
 I made a call: ignore subtotal, tax, tip, discount, change, payment method, balance, and loyalty lines. But I'd ask you: "What's your expectation for a receipt that shows 'Subtotal $10, Tax $1, Total $11'? Should the user see the tax as a separate line item, or should it just be part of the total?"
 
-
-## Frontend
-
-```bash
-flutter run -d chrome
-```
-
-The Flutter web app calls `http://localhost:3000/api`.
-
-
 ## Backend
 
 ```bash
@@ -87,6 +77,15 @@ cp .env.example .env
 # add your API key
 npm run dev
 ```
+
+## Frontend
+
+```bash
+flutter run -d chrome
+```
+
+The Flutter web app calls `http://localhost:3000/api`.
+
 
 ## LLM Choice
 
