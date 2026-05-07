@@ -48,7 +48,7 @@ When Gemini returns malformed JSON, I retry once with a stricter prompt. If it s
 ### Question 3: Where did you use an LLM, and for what?
 I used Gemini 3.1 Flash‑Lite for the actual receipt extraction. I wrote the prompt myself — iterated on it by testing with 3‑4 different receipt images (blurry, clear, restaurant, grocery). I also wrote the entire API layer (Express, multer, image processing) and the JSON validation logic.
 
-I used Free-Tier Codex to help with the TypeScript setup and the Flutter drag‑and‑drop reorderable list, but I reviewed and fixed every line it generated because it had bugs (overlapping icons, duplicate drag handles).
+I used Free-Tier Codex, DeepSeek to help with the TypeScript setup and the Flutter drag‑and‑drop reorderable list, but I reviewed and fixed every line it generated because it had bugs (overlapping icons, duplicate drag handles).
 
 I did not use Cursor or Copilot for the core business logic — the prompt engineering and error handling are mine.
 
@@ -64,9 +64,11 @@ I did not use Cursor or Copilot for the core business logic — the prompt engin
 5. Better error recovery. If the LLM fails completely, I'd add a "retry with different model" button (e.g. fallback from Gemini to GPT-5.4 Mini). Right now it just shows a manual form — which works, but an automatic retry would be smoother.
 
 ### Question 5: What's one thing in this spec you'd push back on?
-The line item definition. The spec says "line items - name + amount" but doesn't say what to do with subtotals, taxes, tips, or discounts. On a real receipt, those appear as separate rows. Do they count as line items? Should they be filtered out?
+Push back:
+The spec says the user can review and correct extracted data, then save the corrected version. But it doesn't say what happens after save. Can they edit it again? View a list of saved receipts? There's no "edit again" flow.
 
-I made a call: ignore subtotal, tax, tip, discount, change, payment method, balance, and loyalty lines. But I'd ask you: "What's your expectation for a receipt that shows 'Subtotal $10, Tax $1, Total $11'? Should the user see the tax as a separate line item, or should it just be part of the total?"
+What I'd ask my PM:
+"After I save a corrected receipt, how do I find it again? Do I need a receipt history page? Should I be able to re‑edit a previously saved receipt? Without that, the user saves once and the data is basically gone - they can't fix a mistake or look up an old receipt. Is that intentional for this MVP?"
 
 ## Backend
 
