@@ -3,7 +3,6 @@ import dotenv from "dotenv";
 
 dotenv.config();
 console.log("🔑 GEMINI_API_KEY loaded?", !!process.env.GEMINI_API_KEY);
-console.log("🔑 OPENAI_API_KEY loaded?", !!process.env.OPENAI_API_KEY);
 
 import { createServer } from "./server.js";
 

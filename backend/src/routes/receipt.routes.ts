@@ -2,7 +2,6 @@ import { Router } from "express";
 import multer from "multer";
 import { createReceiptController } from "../controllers/receipt.controller.js";
 import { ReceiptParserService } from "../services/receiptParser.service.js";
-// import { OpenAIService } from "../services/llm/openai.service.js";
 import { GeminiService } from "../services/llm/gemini.service.js";
 
 const upload = multer({
