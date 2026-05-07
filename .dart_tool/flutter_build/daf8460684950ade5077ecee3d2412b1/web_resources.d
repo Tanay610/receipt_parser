@@ -1,0 +1,1 @@
+ /Users/tanaygautam/Repositories/receipt_parser/build/web/manifest.json:  /Users/tanaygautam/Repositories/receipt_parser/web/index.html /Users/tanaygautam/Repositories/receipt_parser/web/manifest.json
